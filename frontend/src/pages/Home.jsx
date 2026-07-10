@@ -22,6 +22,11 @@ const Home = () => {
     <div>
       {/* HERO — cream-33 reserved exclusively for this section */}
       <section className="relative overflow-hidden bg-ink">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/products/cream-33.jpg')" }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 amber-pour opacity-70" />
         <div className="container-page relative grid lg:grid-cols-2 items-center min-h-[86vh] py-20 gap-12">
           <motion.div
@@ -55,11 +60,6 @@ const Home = () => {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 lg:order-2 relative aspect-[4/5] lg:aspect-auto lg:h-[70vh]"
           >
-            <img
-              src="/images/products/cream-33.jpg"
-              alt="Hands applying Ifeco Luxe treatment oil"
-              className="h-full w-full object-cover"
-            />
             <div className="absolute -bottom-6 -left-6 hidden sm:block bg-parchment px-6 py-5 shadow-card max-w-[220px]">
               <p className="font-display text-3xl text-ink">4.9<span className="text-lg text-ink/40">/5</span></p>
               <p className="text-xs text-ink/50 mt-1">from 2,400+ verified reviews</p>
