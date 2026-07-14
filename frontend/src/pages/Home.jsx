@@ -21,9 +21,9 @@ const Home = () => {
   return (
     <div>
       {/* HERO — cream-33 reserved exclusively for this section */}
-      <section className="relative overflow-hidden bg-ink">
+      <section className="relative -mt-20 overflow-hidden bg-ink pt-20">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-[position:62%_top] sm:bg-center"
           style={{ backgroundImage: "url('/images/products/cream-33.jpg')" }}
           aria-hidden="true"
         />
@@ -58,7 +58,7 @@ const Home = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 relative aspect-[4/5] lg:aspect-auto lg:h-[70vh]"
+            className="hidden lg:block order-1 lg:order-2 relative aspect-[4/5] lg:aspect-auto lg:h-[70vh]"
           >
             <div className="absolute -bottom-6 -left-6 hidden sm:block bg-parchment px-6 py-5 shadow-card max-w-[220px]">
               <p className="font-display text-3xl text-ink">4.9<span className="text-lg text-ink/40">/5</span></p>

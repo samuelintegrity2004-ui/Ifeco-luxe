@@ -81,7 +81,7 @@ const Footer = () => {
       <div className="border-t border-parchment/10">
         <div className="container-page py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment/40">
           <p>© {new Date().getFullYear()} Ifeco Luxe. All rights reserved.</p>
-          <p>Lagos &amp; Benin City, Nigeria</p>
+          <p>Lagos &amp; Enugu City, Nigeria</p>
         </div>
       </div>
     </footer>

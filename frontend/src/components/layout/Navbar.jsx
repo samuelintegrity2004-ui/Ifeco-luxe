@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Heart, Search, ShoppingBag, User, Menu, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
@@ -22,6 +22,9 @@ const Navbar = () => {
   const { items: wishlistItems } = useWishlist();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const navOnHero = isHome && !scrolled && !searchOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,20 +44,29 @@ const Navbar = () => {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-parchment/95 backdrop-blur-md shadow-hairline' : 'bg-parchment'
+        scrolled || searchOpen
+          ? 'bg-parchment/95 backdrop-blur-md shadow-hairline'
+          : isHome
+            ? 'bg-transparent'
+            : 'bg-parchment'
       }`}
     >
       <div className="container-page flex items-center justify-between h-20">
         <button
-          className="lg:hidden text-ink"
+          className={`lg:hidden ${navOnHero ? 'text-parchment hover:text-amber-light' : 'text-ink'}`}
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
         >
           <Menu size={22} />
         </button>
 
-        <Link to="/" className="font-display text-2xl tracking-wide text-ink shrink-0">
-          Ifeco <span className="italic text-amber">Luxe</span>
+        <Link
+          to="/"
+          className={`font-display text-2xl tracking-wide shrink-0 ${
+            navOnHero ? 'text-parchment drop-shadow-sm' : 'text-ink'
+          }`}
+        >
+          Ifeco <span className={`italic ${navOnHero ? 'text-amber-light' : 'text-amber'}`}>Luxe</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-9">
@@ -64,7 +76,13 @@ const Navbar = () => {
               to={link.to}
               className={({ isActive }) =>
                 `text-[13px] uppercase tracking-widest2 transition-colors ${
-                  isActive ? 'text-amber' : 'text-ink/70 hover:text-ink'
+                  navOnHero
+                    ? isActive
+                      ? 'text-amber-light'
+                      : 'text-parchment/85 hover:text-parchment'
+                    : isActive
+                      ? 'text-amber'
+                      : 'text-ink/70 hover:text-ink'
                 }`
               }
             >
@@ -74,17 +92,27 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-5">
-          <button aria-label="Search" onClick={() => setSearchOpen((s) => !s)} className="text-ink/70 hover:text-ink">
+          <button
+            aria-label="Search"
+            onClick={() => setSearchOpen((s) => !s)}
+            className={navOnHero ? 'text-parchment/85 hover:text-amber-light' : 'text-ink/70 hover:text-ink'}
+          >
             <Search size={19} />
           </button>
           <Link
             to={user ? '/account' : '/login'}
             aria-label="Account"
-            className="hidden sm:inline-flex text-ink/70 hover:text-ink"
+            className={`hidden sm:inline-flex ${
+              navOnHero ? 'text-parchment/85 hover:text-amber-light' : 'text-ink/70 hover:text-ink'
+            }`}
           >
             <User size={19} />
           </Link>
-          <Link to="/wishlist" aria-label="Wishlist" className="relative text-ink/70 hover:text-ink">
+          <Link
+            to="/wishlist"
+            aria-label="Wishlist"
+            className={`relative ${navOnHero ? 'text-parchment/85 hover:text-amber-light' : 'text-ink/70 hover:text-ink'}`}
+          >
             <Heart size={19} />
             {wishlistItems.length > 0 && (
               <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-amber text-[10px] flex items-center justify-center text-ink font-medium">
@@ -92,7 +120,11 @@ const Navbar = () => {
               </span>
             )}
           </Link>
-          <Link to="/cart" aria-label="Shopping bag" className="relative text-ink/70 hover:text-ink">
+          <Link
+            to="/cart"
+            aria-label="Shopping bag"
+            className={`relative ${navOnHero ? 'text-parchment/85 hover:text-amber-light' : 'text-ink/70 hover:text-ink'}`}
+          >
             <ShoppingBag size={19} />
             {itemCount > 0 && (
               <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-amber text-[10px] flex items-center justify-center text-ink font-medium">
