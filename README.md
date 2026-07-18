@@ -38,13 +38,9 @@ ifeco-luxe/
 cd backend
 cp .env.example .env      # then edit MONGO_URI and JWT_SECRET
 npm install
-npm run seed               # populates products, a demo admin, and a demo coupon
+npm run seed               # populates products and a demo coupon
 npm run dev                 # starts the API on http://localhost:5000
 ```
-
-Demo admin login (created by the seed script):
-- Email: `admin@ifecoluxe.com`
-- Password: `Admin@12345`
 
 Demo coupon: `WELCOME10` (10% off orders over ₦10,000)
 

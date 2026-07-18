@@ -81,6 +81,7 @@ const AdminProductForm = () => {
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -129,6 +130,32 @@ const AdminProductForm = () => {
       toast.error(err.response?.data?.message || 'Could not save product');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleImageUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const data = new FormData();
+    files.forEach((file) => data.append('images', file));
+
+    setUploading(true);
+    try {
+      const response = await axiosClient.post('/uploads/images', data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const uploadedUrls = response.data.images.map((image) => image.url);
+      setForm((current) => {
+        const existingUrls = current.images.split(',').map((s) => s.trim()).filter(Boolean);
+        return { ...current, images: [...existingUrls, ...uploadedUrls].join(', ') };
+      });
+      toast.success(`${uploadedUrls.length} image${uploadedUrls.length === 1 ? '' : 's'} uploaded`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not upload images');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -194,6 +221,15 @@ const AdminProductForm = () => {
 
         <section>
           <h4 className="eyebrow mb-4">Images</h4>
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleImageUpload}
+            disabled={uploading}
+            className="input-field mb-3"
+          />
+          {uploading && <p className="text-xs text-ink/50 mb-3">Uploading images...</p>}
           <input
             required
             placeholder="/images/products/cream-1.jpg, /images/products/cream-5.jpg"

@@ -33,21 +33,21 @@ const Contact = () => {
               <MapPin size={18} className="text-amber mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-sm text-ink">Studio Address</p>
-                <p className="text-sm text-ink/50">14 Sapele Road, Benin City, Edo State, Nigeria</p>
+                <p className="text-sm text-ink/50">14 Enugu Road, Nsukka, Enugu State, Nigeria</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Phone size={18} className="text-amber mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-sm text-ink">Phone</p>
-                <p className="text-sm text-ink/50">+234 915 127 7509</p>
+                <p className="text-sm text-ink/50">09151277509</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Mail size={18} className="text-amber mt-1" strokeWidth={1.5} />
               <div>
                 <p className="text-sm text-ink">Email</p>
-                <p className="text-sm text-ink/50">hello@ifecoluxe.com</p>
+                <p className="text-sm text-ink/50">samuelintegrity2004@gmail.com</p>
               </div>
             </div>
           </div>

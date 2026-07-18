@@ -65,9 +65,6 @@ const Login = () => {
       <p className="text-center text-sm text-ink/50 mt-8">
         New to Ifeco Luxe? <Link to="/register" className="text-ink underline underline-offset-4">Create an account</Link>
       </p>
-      <p className="text-center text-xs text-ink/30 mt-4">
-        Demo admin: admin@ifecoluxe.com / Admin@12345
-      </p>
     </div>
   );
 };

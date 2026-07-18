@@ -30,6 +30,12 @@ const errorHandler = (err, req, res, next) => {
       .join(', ');
   }
 
+  // Multer upload errors
+  if (err.name === 'MulterError') {
+    statusCode = 400;
+    message = err.code === 'LIMIT_FILE_SIZE' ? 'Image must be 5MB or smaller' : err.message;
+  }
+
   res.status(statusCode).json({
     success: false,
     message,

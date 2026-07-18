@@ -8,16 +8,10 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   const loadUser = useCallback(async () => {
-    const token = localStorage.getItem('ifeco_token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
     try {
       const { data } = await authApi.me();
       setUser(data.user);
     } catch {
-      localStorage.removeItem('ifeco_token');
       setUser(null);
     } finally {
       setLoading(false);
@@ -30,14 +24,12 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (credentials) => {
     const { data } = await authApi.login(credentials);
-    localStorage.setItem('ifeco_token', data.token);
     setUser(data.user);
     return data.user;
   };
 
   const register = async (payload) => {
     const { data } = await authApi.register(payload);
-    localStorage.setItem('ifeco_token', data.token);
     setUser(data.user);
     return data.user;
   };
@@ -48,7 +40,6 @@ export const AuthProvider = ({ children }) => {
     } catch {
       // ignore network errors on logout
     }
-    localStorage.removeItem('ifeco_token');
     setUser(null);
   };
 

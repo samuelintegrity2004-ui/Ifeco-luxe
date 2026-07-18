@@ -43,6 +43,8 @@ const logoutUser = asyncHandler(async (req, res) => {
   res.cookie('token', 'none', {
     expires: new Date(Date.now() + 5 * 1000),
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
   });
   res.status(200).json({ success: true, message: 'Logged out successfully' });
 });
@@ -69,13 +71,16 @@ const forgotPassword = asyncHandler(async (req, res) => {
   const resetToken = user.createPasswordResetToken();
   await user.save({ validateBeforeSave: false });
 
-  // In production this would be emailed. We return it here so the frontend
-  // demo flow can proceed without a mail server configured.
-  res.status(200).json({
+  const response = {
     success: true,
-    message: 'Password reset token generated',
-    resetToken,
-  });
+    message: 'If an account exists for this email, a reset link has been sent.',
+  };
+
+  if (process.env.NODE_ENV !== 'production') {
+    response.resetToken = resetToken;
+  }
+
+  res.status(200).json(response);
 });
 
 // @desc Reset password
